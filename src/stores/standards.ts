@@ -29,6 +29,11 @@ export const useStandardsStore = defineStore('standards', () => {
     return cachedStandard ?? getStandardApi(standardId);
   }
 
+  function reset(): void {
+    standards.value = [];
+    invalidateStandards();
+  }
+
   function invalidateStandards(): void {
     isLoaded.value = false;
   }
@@ -67,6 +72,7 @@ export const useStandardsStore = defineStore('standards', () => {
     isLoaded,
     fetchStandards,
     fetchStandard,
+    reset,
     invalidateStandards,
     createStandard,
     updateStandard,
