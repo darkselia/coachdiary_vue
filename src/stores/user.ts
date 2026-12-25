@@ -5,6 +5,8 @@ import { toast } from 'vue-sonner';
 import { logout as logoutApi } from '@/api/auth';
 import { getProfile } from '@/api/profile';
 import { getErrorText } from '@/api/http';
+import { useClassesStore } from '@/stores/classes';
+import { useStandardsStore } from '@/stores/standards';
 import type { UserRole } from '@/types/user';
 
 export const useUserStore = defineStore('user', () => {
@@ -18,6 +20,8 @@ export const useUserStore = defineStore('user', () => {
   const isTeacher = computed(() => userType.value === 'teacher');
 
   function clearLocalStorage() {
+    useClassesStore().reset();
+    useStandardsStore().reset();
     isLoggedIn.value = false;
     userType.value = 'guest';
     studentId.value = null;

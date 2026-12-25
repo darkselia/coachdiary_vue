@@ -16,6 +16,11 @@ export const useClassesStore = defineStore('classes', () => {
     isLoaded.value = true;
   }
 
+  function reset(): void {
+    classes.value = [];
+    invalidateClasses();
+  }
+
   function invalidateClasses(): void {
     isLoaded.value = false;
   }
@@ -39,6 +44,7 @@ export const useClassesStore = defineStore('classes', () => {
     classes,
     isLoaded,
     fetchClasses,
+    reset,
     invalidateClasses,
     getClassIdByNumberAndName,
     deleteClass,
